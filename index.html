@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master English: De Cero a Experto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --a1-color: #27ae60;
+            --a2-color: #2ecc71;
+            --b1-color: #2980b9;
+            --b2-color: #3498db;
+            --c1-color: #8e44ad;
+            --c2-color: #2c3e50;
+            --text-dark: #2c3e50;
+            --bg-light: #f4f7f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            transition: 0.3s;
+        }
+
+        /* Colores de botones */
+        .btn-a1 { background: var(--a1-color); }
+        .btn-a2 { background: var(--a2-color); }
+        .btn-b1 { background: var(--b1-color); }
+        .btn-b2 { background: var(--b2-color); }
+        .btn-c1 { background: var(--c1-color); }
+        .btn-c2 { background: var(--c2-color); }
+
+        nav a:hover { opacity: 0.8; transform: scale(1.05); }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .level-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 10px solid #ccc;
+        }
+
+        .level-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .level-badge {
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            background: #333;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            margin-right: 20px;
+        }
+
+        h2 { font-size: 1.8rem; margin-bottom: 5px; }
+        .subtitle { color: #666; font-style: italic; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .topic-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .topic-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .topic-card ul {
+            list-style: none;
+        }
+
+        .topic-card li {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .topic-card li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Personalización de bordes por nivel */
+        #A1 { border-color: var(--a1-color); } #A1 .level-badge { background: var(--a1-color); }
+        #A2 { border-color: var(--a2-color); } #A2 .level-badge { background: var(--a2-color); }
+        #B1 { border-color: var(--b1-color); } #B1 .level-badge { background: var(--b1-color); }
+        #B2 { border-color: var(--b2-color); } #B2 .level-badge { background: var(--b2-color); }
+        #C1 { border-color: var(--c1-color); } #C1 .level-badge { background: var(--c1-color); }
+        #C2 { border-color: var(--c2-color); } #C2 .level-badge { background: var(--c2-color); }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 50px;
+        }
+
+        .example-box {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            border-left: 4px solid #ffc107;
+        }
+
+        @media (max-width: 600px) {
+            .level-header { flex-direction: column; text-align: center; }
+            .level-badge { margin-right: 0; margin-bottom: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>English Learning Roadmap</h1>
+    <p>Guía Completa: Desde tus primeras palabras hasta la maestría total</p>
+</header>
+
+<nav>
+    <a href="#A1" class="btn-a1">A1 - Principiante</a>
+    <a href="#A2" class="btn-a2">A2 - Elemental</a>
+    <a href="#B1" class="btn-b1">B1 - Intermedio</a>
+    <a href="#B2" class="btn-b2">B2 - Intermedio Alto</a>
+    <a href="#C1" class="btn-c1">C1 - Avanzado</a>
+    <a href="#C2" class="btn-c2">C2 - Maestro</a>
+</nav>
+
+<div class="container">
+
+    <!-- NIVEL A1 -->
+    <section id="A1" class="level-section">
+        <div class="level-header">
+            <div class="level-badge">A1</div>
+            <div>
+                <h2>Principiante (Beginner)</h2>
+                <p class="subtitle">"Puedo entender expresiones cotidianas básicas."</p>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="topic-card">
+                <h3>Gramática Base</h3>
+                <ul>
+                    <li>Verbo "To Be" (Ser/Estar)</li>
+                    <li>Pronombres personales (I, You, He...)</li>
+                    <li>Presente Simple</li>
+                    <li>Artículos (A, An, The)</li>
+                </ul>
+            </div>
+            <div class="topic-card">
+                <h3>Vocabulario</h3>
+                <ul>
+                    <li>Saludos y presentaciones</li>
+                    <li>Números, colores y días</li>
+                    <li>Miembros de la familia</li>
+                    <li>Objetos del salón/casa</li>
+                </ul>
+            </div>
+        </div>
+        <div class="example-box">
+            <b>Ejemplo:</b> "Hello, my name is John. I am a student."
+        </div>
+    </section>
+
+    <!-- NIVEL A2 -->
+    <section id="A2" class="level-section">
+        <div class="level-header">
+            <div class="level-badge">A2</div>
+            <div>
+                <h2>Elemental (Elementary)</h2>
+                <p class="subtitle">"Puedo comunicarme en tareas simples y cotidianas."</p>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="topic-card">
+                <h3>Gramática</h3>
+                <ul>
+                    <li>Pasado Simple (Irregulares)</li>
+                    <li>Presente Continuo</li>
+                    <li>Comparativos y Superlativos</li>
+                    <li>Futuro con "Going to"</li>
+                </ul>
+            </div>
+            <div class="topic-card">
+                <h3>Habilidades</h3>
+                <ul>
+                    <li>Describir mi pasado</li>
+                    <li>Ir de compras y pedir comida</li>
+                    <li>Describir el clima</li>
+                    <li>Dar direcciones básicas</li>
+                </ul>
+            </div>
+        </div>
+        <div class="example-box">
+            <b>Ejemplo:</b> "Yesterday I went to the park because it was sunny."
+        </div>
+    </section>
+
+    <!-- NIVEL B1 -->
+    <section id="B1" class="level-section">
+        <div class="level-header">
+            <div class="level-badge">B1</div>
+            <div>
+                <h2>Intermedio (Intermediate)</h2>
+                <p class="subtitle">"Puedo desenvolverme en la mayoría de situaciones de viaje."</p>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="topic-card">
+                <h3>Gramática</h3>
+                <ul>
+                    <li>Presente Perfecto</li>
+                    <li>Voz Pasiva (Básico)</li>
+                    <li>Primer Condicional</li>
+                    <li>Modales (Should, Must, Might)</li>
+                </ul>
+            </div>
+            <div class="topic-card">
+                <h3>Habilidades</h3>
+                <ul>
+                    <li>Relatar una película o libro</li>
+                    <li>Expresar deseos y planes futuros</li>
+                    <li>Escribir correos informales</li>
+                    <li>Opinar sobre temas sociales</li>
+                </ul>
+            </div>
+        </div>
+        <div class="example-box">
+            <b>Ejemplo:</b> "I have lived here for five years, so I know the city well."
+        </div>
+    </section>
+
+    <!-- NIVEL B2 -->
+    <section id="B2" class="level-section">
+        <div class="level-header">
+            <div class="level-badge">B2</div>
+            <div>
+                <h2>Intermedio Alto (Upper Intermediate)</h2>
+                <p class="subtitle">"Puedo entender ideas complejas y hablar con fluidez."</p>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="topic-card">
+                <h3>Gramática Compleja</h3>
+                <ul>
+                    <li>Segunda y Tercera Condicional</li>
+                    <li>Reported Speech</li>
+                    <li>Gerundios e Infinitivos</li>
+                    <li>Relative Clauses</li>
+                </ul>
+            </div>
+            <div class="topic-card">
+                <h3>Habilidades Profesionales</h3>
+                <ul>
+                    <li>Participar en debates técnicos</li>
+                    <li>Entender noticias y radio</li>
+                    <li>Escribir ensayos argumentativos</li>
+                    <li>Hablar con nativos sin esfuerzo</li>
+                </ul>
+            </div>
+        </div>
+        <div class="example-box">
+            <b>Ejemplo:</b> "If I had known about the meeting, I would have attended."
+        </div>
+    </section>
+
+    <!-- NIVEL C1 -->
+    <section id="C1" class="level-section">
+        <div class="level-header">
+            <div class="level-badge">C1</div>
+            <div>
+                <h2>Avanzado (Advanced)</h2>
+                <p class="subtitle">"Puedo usar el idioma de forma flexible y efectiva."</p>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="topic-card">
+                <h3>Dominio Lingüístico</h3>
+                <ul>
+                    <li>Inversión gramatical</li>
+                    <li>Modales en el pasado</li>
+                    <li>Cleft sentences</li>
+                    <li>Collocations avanzadas</li>
+                </ul>
+            </div>
+            <div class="topic-card">
+                <h3>Habilidades</h3>
+                <ul>
+                    <li>Entender ironía y sarcasmo</li>
+                    <li>Escribir reportes complejos</li>
+                    <li>Hablar con matices finos</li>
+                    <li>Leer literatura académica</li>
+                </ul>
+            </div>
+        </div>
+        <div class="example-box">
+            <b>Ejemplo:</b> "Seldom have I seen such a brilliant performance in this theatre."
+        </div>
+    </section>
+
+    <!-- NIVEL C2 -->
+    <section id="C2" class="level-section">
+        <div class="level-header">
+            <div class="level-badge">C2</div>
+            <div>
+                <h2>Maestría (Proficiency)</h2>
+                <p class="subtitle">"Puedo entender con facilidad prácticamente todo lo que oigo o leo."</p>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="topic-card">
+                <h3>Perfeccionamiento</h3>
+                <ul>
+                    <li>Modismos y Slang nativo</li>
+                    <li>Metáforas complejas</li>
+                    <li>Acentos regionales</li>
+                    <li>Precisión absoluta</li>
+                </ul>
+            </div>
+            <div class="topic-card">
+                <h3>Habilidades</h3>
+                <ul>
+                    <li>Resumir información de diversas fuentes</li>
+                    <li>Reconstruir argumentos coherentes</li>
+                    <li>Expresarse espontáneamente con fluidez</li>
+                    <li>Nivel casi nativo</li>
+                </ul>
+            </div>
+        </div>
+        <div class="example-box">
+            <b>Ejemplo:</b> "The crux of the matter lies in our ability to decipher subtle nuances in the discourse."
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>English Roadmap - Aprende paso a paso</p>
+    <p style="font-size: 0.8rem; margin-top: 10px;">Crea tu propio horario de estudio y ¡nunca te rindas!</p>
+</footer>
+
+<script>
+    // Suavizado de scroll al hacer clic en el menú
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
